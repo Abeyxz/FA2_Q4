@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canteen Lunch Pre-Order</title>
+</head>
+
+<body>
+
+    <h2>School Canteen Lunch Pre-Order Form</h2>
+    <!-- form starts here where it collects the student's order-->
+    <form onsubmit="return printReceipt()">
+        <!-- Students full name input -->
+        <label for="fullname">Student's Full Name:</label>
+        <input type="text" id="fullname" required><br><br>
+        <!-- Student grade and section input-->
+        <label for="gradesection">Grade and Section:</label>
+        <input type="text" id="gradesection" required><br><br>
+        <!-- Dropdown menu for selecting meal-->
+        <label for="meal">Select Meal:</label>
+        <select id="meal">
+            <option value="Chicken meal">Chicken meal</option>
+            <option value="Pork meal">Pork meal</option>
+            <option value="Beef meal">Beef meal</option>
+        </select><br><br>
+        <!-- Quantity input field-->
+        <label for="quantity">Quantity (Max of 5):</label>
+        <input type="number" id="quantity" min="1"><br><br>
+        <!-- Dropdown for selecting customer type -->
+        <label for="customer">Customer Type:</label>
+        <select id="customer">
+            <option value="Student">Student</option>
+            <option value="Faculty">Faculty/Staff</option>
+        </select><br><br>
+        <!-- Submit button that sends the order -->
+        <input type="submit" value="Place Order">
+
+    </form>
+    <!-- Ths section displays the printed receipt after the user submits the form-->
+    <div id="receipt"></div>
+
+    <script>
+        // This function runs when the form is submitted. It collects the user input, calculates te user input, calculates the subtotal, discount, and total amount, then displays the receipt
+        function printReceipt(){
+            // Retrieve the values entered by the user
+            let name=document.getElementById("fullname").value;
+            let grade=document.getElementById("gradesection").value;
+            let order=document.getElementById("meal").value;
+            let quantity=document.getElementById("quantity").value;
+            let custType=document.getElementById("customer").value;
+            // Call functions to compute subtotal and discount
+            let subtotal=calculateSubtotal(order,quantity);
+            let discount=calculateDiscount(subtotal,custType);
+            // Compute final total after discount
+            let total=subtotal-discount;
+            // Displays the receipt info on the webpage
+            document.getElementById("receipt").innerHTML = "<h3>ORDER SUMMARY</h3>" + "Name: "+name+"<br>" + "Grade & Section: "+grade+"<br>" + "Order: "+order+"<br>" + "Quantity: "+quantity+"<br>" + "Subtotal: PHP "+subtotal+"<br>" + "Discount: PHP "+discount+"<br>" + "Total: PHP "+total;
+
+            return false;
+        }
+        // This function determines the price of the selected meal using a switch statement
+        function calculateSubtotal(order,quantity){
+            let price;
+
+            switch(order){
+                case "Chicken meal":
+                    price=75;
+                    break;
+                case "Pork meal":
+                    price=85;
+                    break;
+                case "Beef meal":
+                    price=105;
+                    break;
+                // If the meal is not determined
+                default:
+                    return "Item not found";
+            }
+            // Return subtotal 
+            return price*quantity;
+        }
+        // This function calculates the discount based on the customer type.
+        function calculateDiscount(total,custType){
+            if (custType=="Student"){
+                return total*0.20;
+            } else {
+                return 0;
+            }
+
+        }
+
+</script>
+
+</body>
+</html>
